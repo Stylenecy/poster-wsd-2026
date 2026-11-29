@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Atau kurang jelas melihat? (WSD 2026) v8 teks</title>
+<style>
+/* Huruf: Plus Jakarta Sans (Tokotype, Indonesia; SIL Open Font License 1.1) */
+@font-face{font-family:PJS;src:url(fonts/PlusJakartaSans-400.woff2);font-weight:400}
+@font-face{font-family:PJS;src:url(fonts/PlusJakartaSans-500.woff2);font-weight:500}
+@font-face{font-family:PJS;src:url(fonts/PlusJakartaSans-600.woff2);font-weight:600}
+@font-face{font-family:PJS;src:url(fonts/PlusJakartaSans-700.woff2);font-weight:700}
+@font-face{font-family:PJS;src:url(fonts/PlusJakartaSans-800.woff2);font-weight:800}
+@font-face{font-family:PJS;font-style:italic;src:url(fonts/PlusJakartaSans-800-italic.woff2);font-weight:800}
+@page{margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:transparent}
+/* --pw: lebar halaman (A3 = 297mm; IG 4:5 lebar = 336.1mm), --geser: posisi isi A3 di halaman lebar */
+html,body{width:var(--pw,297mm);height:421mm;overflow:hidden}
+body{position:relative;font-family:PJS;color:#fff;background:transparent;word-spacing:.04em;
+  -webkit-font-smoothing:antialiased;font-kerning:normal;font-variant-numeric:lining-nums}
+:root{--top:238mm;--rot:-2.6deg;--rib:-2.6deg;--isi:319.5mm}
+.kanvas{position:absolute;left:var(--geser,0mm);top:0;width:297mm;height:420mm}
+/* HANYA judul + pita yang miring (menempel di meja mengikuti buku). Sisanya lurus. */
+.judul{position:absolute;left:16mm;top:var(--top);transform-origin:0 0;transform:rotate(var(--rot))}
+h1{font-weight:800;font-size:var(--h1,34.5mm);line-height:.9;letter-spacing:-.02em;word-spacing:.07em;white-space:nowrap;-webkit-text-stroke:.55mm currentColor;paint-order:stroke fill}
+h1 .l1{display:block;color:#f4eee2;padding-left:1mm}
+h1 .l2{display:inline-block;position:relative;margin-top:7.2mm;color:#0b1a3f;padding-left:1mm}
+/* pita stabilo: bentuk bersih, ujung kanan dipotong miring, tepi sedikit organik (bukan sapuan kuas) */
+.pita{position:absolute;z-index:-1;left:var(--pita-kiri,-26mm);top:var(--pita-atas,-0.2mm);height:calc(100% + 8.2mm - var(--pita-atas,-0.2mm));width:calc(100% - var(--pita-kiri,-26mm) + var(--pita-kanan,8mm));
+  transform-origin:0 50%;transform:rotate(calc(var(--rib) - var(--rot)));background:#d3f53b;
+  clip-path:var(--pita-bentuk,polygon(0 3.5%,44% 1.2%,76% 2.6%,99.2% 0%,100% 6%,96.8% 100%,61% 97.8%,27% 99.4%,0 97%))}
+.l2 span{position:relative}
+.isi{position:absolute;left:16mm;right:16mm;top:var(--isi)}
+.tema{font-weight:800;font-size:9.6mm;line-height:1.15;color:#fff;white-space:nowrap;letter-spacing:-.01em}
+.tema .pl{display:inline-block;background:#d3f53b;color:#0b1a3f;border-radius:1.4mm;padding:.3mm 2.4mm .7mm;margin:0 .6mm}
+.angkabaris{margin-top:4mm;display:grid;grid-template-columns:auto 1fr;column-gap:7mm;align-items:center}
+.angka{font-weight:800;font-size:22.5mm;line-height:.92;letter-spacing:-.03em;color:#fff;white-space:nowrap;-webkit-text-stroke:.35mm currentColor;paint-order:stroke fill}
+.ket{max-width:162mm;border-left:.5mm solid rgba(255,255,255,.4);padding-left:6.5mm;font-size:7.2mm;line-height:1.2;font-weight:500;color:#e8eef9}
+.ket small{display:block;margin-top:1.6mm;font-size:5mm;color:#c6d3ea;font-weight:500}
+.langkah{margin-top:5.5mm;display:grid;grid-template-columns:1.36fr 1fr 1fr}
+.p{display:grid;grid-template-columns:auto 1fr;column-gap:3.6mm;align-items:start;padding-right:3mm}
+.p+.p{border-left:.5mm solid rgba(255,255,255,.3);padding-left:5mm}
+.n{font-weight:800;font-size:8mm;line-height:13.5mm;width:13.5mm;height:13.5mm;border-radius:50%;text-align:center;background:#d3f53b;color:#0b1a3f}
+.p b{display:block;font-weight:800;font-size:8.2mm;line-height:1.05;color:#fff;padding-top:.8mm;white-space:nowrap;letter-spacing:-.01em}
+.p span{display:block;margin-top:1.4mm;font-size:5.5mm;line-height:1.2;font-weight:500;color:#e3eaf7}
+.kaki{position:absolute;left:16mm;right:16mm;bottom:6.5mm}
+.garis{height:.35mm;background:rgba(255,255,255,.24);margin-bottom:4mm}
+.tagline{display:flex;align-items:baseline;gap:7mm;white-space:nowrap}
+.tagline .e{font-size:5.2mm;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.tagline .h{font-weight:800;font-style:italic;font-size:6.2mm;color:#fff}
+.kecil{margin-top:2.4mm;font-size:4.8mm;line-height:1.3;color:#d2dcef;white-space:nowrap;font-weight:500}
+</style></head>
+<body><div class="kanvas">
+<div class="judul">
+  <h1 class="k3"><span class="l1">Atau kurang</span><span class="l2"><i class="pita"></i><span>jelas melihat?</span></span></h1>
+</div>
+<div class="isi">
+  <p class="tema k3">Skrining mata<span style="margin-left:-.06em">:</span> <span class="pl">langkah kecil</span> untuk <span class="pl">manfaat besar.</span></p>
+  <div class="angkabaris"><div class="angka k3">3 dari 4</div>
+  <p class="ket">anak bermata minus, plus, atau silinder diperkirakan belum berkacamata.<small>Kemenkes RI, 2024</small></p></div>
+  <div class="langkah">
+    <div class="p"><div class="n k3">1</div><div><b>Daftar CKG</b><span>Cek Kesehatan Gratis, lewat sekolah atau SATUSEHAT Mobile</span></div></div>
+    <div class="p"><div class="n k3">2</div><div><b>Periksa mata</b><span>gratis, di sekolah atau Puskesmas</span></div></div>
+    <div class="p"><div class="n k3">3</div><div><b>Jelas lagi</b><span>dengan kacamata bila perlu</span></div></div>
+  </div>
+</div>
+<div class="kaki">
+  <div class="garis"></div>
+  <div class="tagline"><span class="e">Hari Penglihatan Sedunia 2026</span><span class="h">#LoveYourEyes</span></div>
+  <div class="kecil">Sumber: Kemenkes RI, 13&nbsp;Okt&nbsp;2024. Skrining adalah pemeriksaan awal, bukan diagnosis. Gambar: ilustrasi.</div>
+</div>
+</div></body></html>

@@ -1,0 +1,9 @@
+# render besar dan hasil sementara (dibuat ulang dari kode)
+*.blend
+*.blend1
+src/3d/tex/
+src/v8/r*/
+src/v8/uji/
+src/out/
+__pycache__/
+*.pyc

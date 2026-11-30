@@ -1,36 +1,49 @@
-# Bagaimana poster ini dibuat
+# Proses: Poster WSD 2026 "Kurang teliti, atau kurang jelas melihat?"
 
-Poster "Kurang teliti, atau kurang jelas melihat?" (Lomba Poster Hari Penglihatan Sedunia 2026, Kemenkes RI) oleh Dex Bennett.
+Diperbarui 1 Des 2026. Langkah mengulang dari nol ada di [REPRODUKSI.md](REPRODUKSI.md).
 
-Ringkasnya: **gambar poster adalah adegan 3D yang dibangun di Blender lewat kode**, bukan foto. Buku, halaman, penghapus, pensil, secarik "Hasil Skrining Mata", lampu, dan meja semuanya berupa bentuk 3D yang dibuat dari angka dan rumus. Tulisan tangan anak dan koreksi merah guru dibuat oleh program kecil yang menggores ulang huruf dari font di laptop. Cahaya dan bayangan dihitung oleh mesin render Blender (Cycles), seperti cahaya sungguhan.
+## 1. Langkah dari awal sampai final
 
-Ide ceritanya (buku tulis anak, nilai 40, "Kurang teliti!", secarik hasil skrining) berasal dari pengalaman KKN STEM Eyecare UKDW, Juli 2026.
+1. Baca panduan lomba dan formulir; catat syarat (`docs/BRIEF.md`).
+2. Tiga draf awal dan riset (angka Kemenkes, pengalaman KKN skrining mata); satu arah dikunci: buku tulis anak, nilai 40, "Kurang teliti!".
+3. v5 poster datar, lalu v7 adegan 3D Blender dengan tipografi berlapis; v7 menggantikan v5 sesudah uji banding.
+4. Masukan pembaca: v7 terlalu padat. v8 memangkas isi, mengganti huruf, memperbesar judul, meluruskan teks selain judul dan pita, membuat meja dari noise prosedural.
+5. Render tiga lapis di Blender (utuh, masker, meja), komposit teks yang ikut cahaya lampu, ekspor PDF A3 300 dpi dan carousel Instagram.
+6. Unggah carousel, isi formulir, kirim 30 Nov 2026.
 
-## Alurnya dalam satu gambar
+## 2. Alat
 
-```
-Font lokal (Segoe Print, Ink Free)         Rumus noise numpy
-        |                                         |
-  tangan.py: tulisan tangan sintetis       tekstur.py: kertas bergaris, serat,
-  (kerangka huruf digores ulang)           pensil, tinta merah, bekas hapusan
-        \___________________  _____________________/
-                            \/
-                peta tekstur (tex\*.png)
-                            |
-        adegan_v8.py (Blender 5.3, Cycles)
-        geometri dari kode + bahan + 6 lampu + kamera
-                            |
-           render 3508 x 4961 (utuh, masker, meja)
-                            |
-   poster-v8.html (teks) -> komposit_v8.py: teks "ditempel" ke meja
-   (ikut cahaya lampu, bayangan buku, tertutup tepi buku, tekstur meja)
-                            |
-             PDF A3 300 dpi + carousel Instagram
-```
+| Alat | Versi atau paket | Dipakai untuk |
+|---|---|---|
+| Blender (Cycles) | 5.3.0 | adegan 3D dan render |
+| Python | 3.13 | tekstur, tulisan tangan, komposit, ekspor |
+| numpy, opencv-python, pillow, pymupdf, scikit-image, fonttools | `requirements.txt` | tekstur, gambar, PDF |
+| Playwright + Chrome | Chrome 158, sambungan port 9333 | render teks HTML jadi lapisan transparan |
+| Plus Jakarta Sans, Atkinson Hyperlegible Next | OFL 1.1 | huruf poster dan secarik skrining |
 
-## Tiap benda dibuat bagaimana
+## 3. Prompt penting
 
-Semua angka di bawah diambil dari kode (`v2\3d\adegan_v8.py`). Satuan dunia = meter.
+Prompt tidak dipublikasikan di repo (keputusan pemilik, 30 Nov 2026: hasil karya yang ditonjolkan). Alat bantu: Claude dan ChatGPT.
+
+## 4. Alasan keputusan kreatif
+
+| Keputusan | Pilihan | Alasan |
+|---|---|---|
+| Konsep | buku tulis anak dengan koreksi merah "Kurang teliti!" dan secarik Hasil Skrining Mata | kesalahan salin dari papan tulis bisa karena penglihatan; menyentuh pengalaman orang tua dan guru |
+| Warna | meja biru tua (#06112A sampai #1D4290, argumen skrip render), judul krem #F4EEE2, teks gelap biru #0B1A3F, pita dan penanda langkah hijau limau #D3F53B (`src/poster-v8.html`), koreksi merah | biru gelap membuat lampu dan kertas menonjol; merah adalah warna koreksi guru; limau menandai kata kunci dan langkah |
+| Huruf | Plus Jakarta Sans (judul, teks), tulisan tangan sintetis dari Segoe Print dan Ink Free | terbaca cepat di layar kecil; tulisan tangan membuat adegan terasa nyata |
+| Acuan | panduan lomba ("informatif, kreatif, mudah dipahami masyarakat umum") dan masukan pembaca | v8 dibuat lebih sedikit kata dan lebih jelas cara bacanya |
+
+## 5. Yang gagal dan pelajarannya
+
+- v7 terlalu padat dan terasa poster penelitian; v8 memangkas isi.
+- Pita stabilo yang ujungnya terselip di bawah buku terbaca seperti bendera atau stiker; dipakai pita lurus.
+- Tulisan tangan sintetis awalnya terbaca "Kur ang" karena jarak huruf; dikoreksi per pasangan huruf.
+- Lampu di bidikan "di balik layar" tampak seperti lampu gantung karena lengannya satu silinder sederhana; di poster hanya kapnya yang tampak.
+
+## 6. Rincian teknis: tiap benda
+
+Semua angka di bawah diambil dari kode (`src/3d/adegan_v8.py`). Satuan dunia = meter.
 
 ### Buku tulis
 - **Halaman** adalah jaring titik (mesh) yang tingginya dihitung rumus `z_halaman`: halaman naik dari lipatan tengah, ada punuk halus dekat jilid, dan kerutan kecil (gelombang sinus berlapis) supaya kertas tidak rata seperti pelat. Sudut kanan bawah sedikit terangkat (`angkat_kanan`).
@@ -39,7 +52,7 @@ Semua angka di bawah diambil dari kode (`v2\3d\adegan_v8.py`). Satuan dunia = me
 - **Bahan kertas**: warna dari peta tekstur `kanan_albedo.png`, tonjolan mikro dari `kanan_tinggi.png` (serat kertas dan bekas tekanan pensil/pulpen), permukaan kasar (roughness 0,86) dengan kilau serat halus (sheen) seperti kertas asli.
 
 ### Tulisan di halaman
-- Dibuat oleh `v2\tangan\tangan.py`. Caranya: setiap huruf diambil dari font Windows (Segoe Print untuk tulisan anak, Ink Free untuk tinta guru), diubah jadi **kerangka satu garis** (skeletonize), lalu digores ulang dengan variasi acak per huruf: miring, ukuran, naik-turun garis dasar, distorsi elastis, tekanan pensil yang tidak rata, dan butiran grafit. Hasilnya tidak ada dua huruf yang persis sama.
+- Dibuat oleh `src/tangan/tangan.py`. Caranya: setiap huruf diambil dari font Windows (Segoe Print untuk tulisan anak, Ink Free untuk tinta guru), diubah jadi **kerangka satu garis** (skeletonize), lalu digores ulang dengan variasi acak per huruf: miring, ukuran, naik-turun garis dasar, distorsi elastis, tekanan pensil yang tidak rata, dan butiran grafit. Hasilnya tidak ada dua huruf yang persis sama.
 - Jarak antarhuruf dikoreksi untuk pasangan tertentu (misalnya r sebelum a) supaya "Kurang teliti!" tidak terbaca "Kur ang".
 - Lingkaran, centang, dan silang merah adalah goresan pena sintetis (`gores` di `tekstur.py`): titik-titik jalur dihaluskan, diberi getaran tangan, dan tebal goresan berubah dari awal ke ujung.
 - Bekas hapusan di soal 2 dibuat sebagai angka lama yang dikaburkan dan tinggal lekuk tekanannya.
@@ -61,7 +74,7 @@ Semua angka di bawah diambil dari kode (`v2\3d\adegan_v8.py`). Satuan dunia = me
 ### Meja
 - Bidang datar berbahan **cat biru tua yang sudah dipakai**, semuanya dari noise prosedural 3D (bukan foto, tidak berulang, tanpa serat kayu): nada cat yang tidak rata, serpihan cat terkelupas, kulit jeruk halus pada cat, goresan pendek ke banyak arah, noda usap yang mengubah kilap, dan debu tipis yang jarang (`bahan_meja_v8b`).
 
-## Cahaya dan bayangan
+## 7. Cahaya dan bayangan
 
 Mesin render **Cycles** menelusuri jalan cahaya (path tracing): sinar dari kamera memantul di benda sampai menemukan lampu, sehingga bayangan, pantulan, dan cahaya lembut muncul sendiri, tidak digambar tangan.
 
@@ -78,32 +91,13 @@ Mesin render **Cycles** menelusuri jalan cahaya (path tracing): sinar dari kamer
 - **Kamera**: lensa 80 mm, miring 14 derajat, fokus di soal 2, bukaan f/16 (sedikit kabur di kejauhan). Posisinya dihitung otomatis supaya lipatan, tepi bawah, dan tepi atas buku jatuh di titik poster yang diinginkan.
 - **Warna**: AgX High Contrast, eksposur -0,6, keseimbangan putih 4300 K, sedikit bloom pada lampu.
 
-## Teks yang "menempel" di meja
+## 8. Teks yang "menempel" di meja
 
-Teks ditulis di `v2\poster-v8.html` (huruf **Plus Jakarta Sans**, karya studio Indonesia Tokotype, lisensi SIL Open Font License) lalu digabung oleh `v2\komposit_v8.py`:
+Teks ditulis di `src/poster-v8.html` (huruf **Plus Jakarta Sans**, karya studio Indonesia Tokotype, lisensi SIL Open Font License) lalu digabung oleh `src/komposit_v8.py`:
 1. Teks diterangi cahaya lampu setempat (diukur dari render meja): sisi dekat lampu lebih terang dan hangat.
 2. Bayangan buku ikut jatuh ke teks (rasio render dengan dan tanpa benda).
 3. Tepi buku menutupi sedikit puncak judul (masker dari render).
 4. Tekstur mikro meja dipindah ke huruf supaya terasa tercetak di permukaan.
 5. Hanya judul dan pita stabilo yang miring mengikuti buku; teks lain lurus.
-
-## Isi folder ini
-
-| Berkas | Isi |
-|---|---|
-| `aset-buku.png`, `aset-secarik-hasil-skrining.png`, `aset-pensil.png`, `aset-penghapus-dan-remah.png`, `aset-lampu.png` | tiap benda dirender sendiri dengan cahaya yang sama, latar transparan, bayangannya ikut (sejajar bingkai poster) |
-| `aset-semua-benda-tanpa-meja.png` | semua benda sekaligus, tanpa meja |
-| `aset-meja.jpg` | meja saja dengan cahaya yang sama |
-| `proses-tanah-liat.jpg` | semua bahan diganti abu-abu: terlihat bentuk 3D, cahaya, dan bayangan murni |
-| `proses-wireframe.jpg` | jaring geometri (garis-garis mesh) buku, kertas, pensil, penghapus, lampu |
-| `proses-di-balik-layar.jpg` | adegan dilihat dari jauh: meja, buku, lampu dengan lengannya, genangan cahaya |
-| `proses-tampilan-studio.jpg` | tampilan seperti viewport Blender (mesin Workbench) |
-| `tekstur-*.png` | peta tekstur dari `tekstur.py`: warna halaman, tinggi mikro (serat + tekanan), masker grafit/tinta/hapusan, secarik |
-| `tulisan-tangan-dari-font-ke-goresan.png` | contoh mesin tulisan tangan: font asli, kerangka, tiga goresan acak |
-| `perbandingan-versi.jpg` | perjalanan dari konsep awal sampai v8 |
-
-Catatan jujur: di bidikan "di balik layar", lampu meja tampak seperti lampu gantung karena lengan lampu dibuat sederhana (satu silinder lurus yang keluar bingkai poster); di poster hanya kapnya yang terlihat.
-
-Cara mengulang semuanya dari nol ada di [REPRODUKSI.md](REPRODUKSI.md).
 
 Alat bantu: Claude dan ChatGPT.

@@ -1,4 +1,4 @@
-"""Mesin tulisan tangan pensil sintetis (tanpa AI): kerangka huruf dari font lokal,
+"""Mesin tulisan tangan pensil sintetis: kerangka huruf dari font lokal,
 lalu digores ulang dengan variasi per huruf (miring, skala, garis dasar, distorsi elastis),
 tekanan pensil, dan butiran grafit.
 

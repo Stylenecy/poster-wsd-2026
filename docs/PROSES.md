@@ -2,14 +2,9 @@
 
 Poster "Kurang teliti, atau kurang jelas melihat?" (Lomba Poster Hari Penglihatan Sedunia 2026, Kemenkes RI) oleh Dex Bennett.
 
-Ringkasnya: **gambar poster adalah adegan 3D yang dibangun di Blender lewat kode**, bukan foto dan bukan gambar dari generator gambar AI. Buku, halaman, penghapus, pensil, secarik "Hasil Skrining Mata", lampu, dan meja semuanya berupa bentuk 3D yang dibuat dari angka dan rumus. Tulisan tangan anak dan koreksi merah guru dibuat oleh program kecil yang menggores ulang huruf dari font di laptop. Cahaya dan bayangan dihitung oleh mesin render Blender (Cycles), seperti cahaya sungguhan.
+Ringkasnya: **gambar poster adalah adegan 3D yang dibangun di Blender lewat kode**, bukan foto. Buku, halaman, penghapus, pensil, secarik "Hasil Skrining Mata", lampu, dan meja semuanya berupa bentuk 3D yang dibuat dari angka dan rumus. Tulisan tangan anak dan koreksi merah guru dibuat oleh program kecil yang menggores ulang huruf dari font di laptop. Cahaya dan bayangan dihitung oleh mesin render Blender (Cycles), seperti cahaya sungguhan.
 
-## Peran AI, jujur
-
-- **Claude (Anthropic)** membantu menulis kode Python untuk Blender dan komposit, mencari dan memeriksa fakta, serta menjadi kritikus desain (juri bayangan, pemeriksa ciri AI, uji keterbacaan).
-- **ChatGPT** membuat tiga sketsa variasi yang dipakai sebagai **acuan arah komposisi** v8 (buku miring di atas meja biru gelap, lampu meja, judul besar dengan sorotan). Gambar ChatGPT **tidak dipakai di poster**; semua aset dibangun ulang dari nol.
-- **Tidak ada satu pun piksel poster yang berasal dari generator gambar AI.** Satu-satunya gambar dari luar yang ikut dalam proses adalah sketsa acuan ChatGPT di `v2\chatgpt-uji\` (hanya untuk dibandingkan).
-- Keputusan ide (buku tulis anak, nilai 40, "Kurang teliti!", secarik hasil skrining) berasal dari pengalaman KKN STEM Eyecare UKDW Dex, Juli 2026.
+Ide ceritanya (buku tulis anak, nilai 40, "Kurang teliti!", secarik hasil skrining) berasal dari pengalaman KKN STEM Eyecare UKDW, Juli 2026.
 
 ## Alurnya dalam satu gambar
 
@@ -110,3 +105,5 @@ Teks ditulis di `v2\poster-v8.html` (huruf **Plus Jakarta Sans**, karya studio I
 Catatan jujur: di bidikan "di balik layar", lampu meja tampak seperti lampu gantung karena lengan lampu dibuat sederhana (satu silinder lurus yang keluar bingkai poster); di poster hanya kapnya yang terlihat.
 
 Cara mengulang semuanya dari nol ada di [REPRODUKSI.md](REPRODUKSI.md).
+
+Alat bantu: Claude dan ChatGPT.

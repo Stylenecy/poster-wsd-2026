@@ -7,7 +7,7 @@ Tema: *Skrining Mata, Langkah Kecil untuk Manfaat Besar*
 
 <img src="docs/gambar/poster-v8.jpg" width="440" alt="Poster v8: buku tulis matematika bernilai 40 dengan koreksi merah 'Kurang teliti!', secarik Hasil Skrining Mata, lampu meja, judul 'Atau kurang jelas melihat?'">
 
-*Dibangun di Blender lewat kode. Bukan foto, bukan gambar dari generator gambar AI.*
+*Adegan 3D yang dibangun di Blender lewat kode, dari halaman buku sampai cahaya lampunya.*
 
 </div>
 
@@ -89,12 +89,6 @@ flowchart LR
 Penjelasan berbahasa awam, termasuk tabel lampu dan cara bayangan jatuh: **[docs/PROSES.md](docs/PROSES.md)**.
 Langkah mengulang dari nol sampai PDF: **[docs/REPRODUKSI.md](docs/REPRODUKSI.md)**.
 
-## Peran AI, jujur
-
-- **Claude (Anthropic)** membantu menulis kode Python (Blender, tekstur, komposit), memeriksa fakta, dan menjadi kritikus desain.
-- **ChatGPT** membuat sketsa variasi yang dipakai sebagai **acuan arah komposisi**. Sketsa itu tidak dipakai di poster.
-- **Tidak ada piksel poster yang berasal dari generator gambar AI.** Setiap benda dibangun dari kode di repo ini.
-
 ## Perjalanan versi
 
 <img src="docs/gambar/perbandingan-versi.jpg" alt="Perjalanan dari konsep awal sampai v8">
@@ -104,6 +98,8 @@ Langkah mengulang dari nol sampai PDF: **[docs/REPRODUKSI.md](docs/REPRODUKSI.md
 - **Plus Jakarta Sans** (Tokotype, Indonesia) dan **Atkinson Hyperlegible Next**: SIL Open Font License 1.1 (`src/fonts/OFL-*.txt`).
 - Segoe Print dan Ink Free adalah font bawaan Windows, hanya dipakai sebagai kerangka tulisan tangan dan tidak disertakan.
 - Angka: Kemenkes RI, "Sayangi Mata Anak Sedari Dini untuk Investasi Masa Depan" (13 Okt 2024); "34 Juta Orang Sudah Periksa Mata" (15 Okt 2026).
+
+<sub>Alat bantu: Claude dan ChatGPT.</sub>
 
 ---
 

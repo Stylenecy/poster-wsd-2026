@@ -59,7 +59,7 @@ Hasil: PNG 3508 x 4961 dan PDF.
 ## 5. Ekspor berkas kirim
 
 ```
-python final/ekspor_final_v8.py <poster.png> <ig-1.png> <ig-2.png> <ig-3.png>
+python src/ekspor_final_v8.py <poster.png> <ig-1.png> <ig-2.png> <ig-3.png>
 ```
 
 Membuat PDF A3 (297 x 420 mm, gambar 3508 x 4961, 300 dpi, JPEG kualitas 95), PNG A3, dan carousel IG 1080 x 1350.
@@ -74,4 +74,4 @@ python src/v8/paket_canva.py <dir_render> <dir_dok> <folder>   # lapisan Canva +
 
 ## Catatan jalur
 
-Beberapa skrip `.sh` memakai jalur absolut proyek asli (`C:/AT Kuliah/Lomba/Poster-WSD-Kemenkes-2026/v2/...`). Di mesin lain, ganti awalan jalur itu dengan lokasi folder `src/` repo ini.
+Beberapa skrip `.sh` memakai jalur absolut proyek asli (awalan jalur laptop pemilik, mudah dikenali karena diawali huruf drive dan folder `v2/`). Di mesin lain, ganti awalan jalur itu dengan lokasi folder `src/` repo ini.

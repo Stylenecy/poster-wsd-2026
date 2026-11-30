@@ -99,5 +99,3 @@ Teks ditulis di `src/poster-v8.html` (huruf **Plus Jakarta Sans**, karya studio 
 3. Tepi buku menutupi sedikit puncak judul (masker dari render).
 4. Tekstur mikro meja dipindah ke huruf supaya terasa tercetak di permukaan.
 5. Hanya judul dan pita stabilo yang miring mengikuti buku; teks lain lurus.
-
-Alat bantu: Claude dan ChatGPT.

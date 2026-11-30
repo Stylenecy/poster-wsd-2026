@@ -33,7 +33,7 @@ Panitia meminta poster satu halaman bertema "Skrining Mata, Langkah Kecil untuk 
 | Visual | 15 | judul besar dan pita miring, hanya itu yang miring; sisa teks lurus; meja biru tua bertekstur |
 | Potensi menumbuhkan kesadaran | 10 | bercerita lewat peristiwa sehari-hari (salah salin dari papan tulis) yang dikenal orang tua dan guru, carousel Instagram 3 slide |
 
-Penilaian internal sebelum kirim (juri bayangan, 30 Nov 2026): 8,6 untuk v8 pada skala 10; ini perkiraan sendiri, bukan nilai panitia.
+Penilaian internal sebelum kirim (juri bayangan, 30 Nov 2026): 8,8 untuk v8 pada skala 10 (catatan kerja 30 Nov 2026 pukul 05.20); ini perkiraan sendiri, bukan nilai panitia.
 
 ## 4. Tenggat dan format
 

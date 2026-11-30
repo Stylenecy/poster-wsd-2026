@@ -27,7 +27,7 @@ Status: Final terkirim 30 Nov 2026 pukul 16.11 WIB; pengumuman 10 Des 2026. Repo
 | Tekstur kertas | `cd src/3d && python tekstur.py` (±25 detik) | dari REPRODUKSI, belum dijalankan 1 Des 2026 |
 | Render adegan | `bash src/v8/jalankan_v8.sh` (Blender 5.3, GPU, ±12 menit) | belum dijalankan 1 Des 2026; skrip memuat jalur absolut milik laptop pemilik, ganti awalan jalur dengan lokasi `src/` (REPRODUKSI bagian Catatan jalur) |
 | Komposit teks ke render | `python src/komposit_v8.py --dir v8/r6 --out v8-final --cahaya 0.40` | belum dijalankan 1 Des 2026 |
-| Ekspor PDF A3 dan carousel | `python src/ekspor_final_v8.py <poster.png> <ig-1.png> <ig-2.png> <ig-3.png>` | belum dijalankan 1 Des 2026; skrip menulis ke folder tempatnya berada dan memindahkan berkas final lama ke `cadangan-v7/`, jadi salin dulu ke folder kerja sementara dan jangan jalankan di dalam `final/` yang sudah terkirim |
+| Ekspor PDF A3 dan carousel | `python src/ekspor_final_v8.py <poster.png> <ig-1.png> <ig-2.png> <ig-3.png>` | belum dijalankan 1 Des 2026 (butuh Blender, Chrome port 9333, dan render sebelumnya); skrip menulis ke folder tempatnya berada dan memindahkan berkas final lama ke `cadangan-v7/`, jadi salin dulu ke folder kerja sementara dan jangan jalankan di dalam `final/` yang sudah terkirim |
 
 Blender, Chrome dengan port debug 9333, dan font Windows dibutuhkan; rinci di `docs/REPRODUKSI.md`.
 

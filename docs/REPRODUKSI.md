@@ -9,7 +9,7 @@ Semua langkah di bawah dijalankan di Windows 11 (laptop AMD Ryzen AI 9 365, GPU 
 | Blender | 5.3.0 | adegan 3D dan render Cycles |
 | Python | 3.13 | tekstur, tulisan tangan, komposit, ekspor |
 | Google Chrome | 158 (dijalankan dengan `--remote-debugging-port=9333`) | merender HTML teks jadi PDF/PNG lewat Playwright |
-| Paket Python | `requirements.txt` | numpy, opencv-python, pillow, pymupdf, playwright, scikit-image |
+| Paket Python | `requirements.txt` | numpy, opencv-python, pillow, pymupdf, playwright, scikit-image, fonttools |
 | Font Windows | Segoe Print (`segoepr.ttf`), Ink Free (`Inkfree.ttf`) | kerangka tulisan tangan (bawaan Windows, tidak disertakan di repo) |
 | Font OFL | Plus Jakarta Sans, Atkinson Hyperlegible Next | teks poster dan cetakan secarik (disertakan di `src/fonts/`) |
 
